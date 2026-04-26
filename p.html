@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Nidhi uff Penguuuu</title>
+  <style>
+    :root{
+      --bg1:#2a0608;
+      --bg2:#4d0d13;
+      --bg3:#7b1018;
+      --bg4:#b31228;
+      --card: rgba(255,255,255,.08);
+      --line: rgba(255,255,255,.14);
+      --text:#fff;
+      --soft:#fff3f4;
+      --gold:#ffd98b;
+      --shadow: 0 18px 55px rgba(0,0,0,.48);
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      font-family:"Poppins","Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,.12), transparent 18%),
+        radial-gradient(circle at 80% 20%, rgba(255,217,139,.12), transparent 16%),
+        radial-gradient(circle at 50% 82%, rgba(255,70,95,.16), transparent 20%),
+        linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3),var(--bg4));
+    }
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.34), rgba(0,0,0,.20)),
+        radial-gradient(circle at center, transparent 28%, rgba(0,0,0,.42) 100%);
+      z-index:-2;
+    }
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:20;
+    }
+    .heart{
+      position:absolute;
+      bottom:-40px;
+      color: rgba(255,120,150,.96);
+      text-shadow:0 6px 14px rgba(0,0,0,.22);
+      animation: rise linear forwards;
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,.24));
+    }
+    @keyframes rise{
+      0%{transform:translateY(0) scale(.75) rotate(0deg); opacity:0}
+      10%{opacity:1}
+      100%{transform:translateY(-120vh) scale(1.35) rotate(360deg); opacity:0}
+    }
+
+    .hero{
+      width:100vw;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      position:relative;
+    }
+    .card{
+      width:min(1200px, 100%);
+      height:min(92vh, 920px);
+      border-radius:34px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .topbar{
+      position:absolute;
+      left:0;
+      right:0;
+      top:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:18px 20px;
+      z-index:6;
+      pointer-events:none;
+    }
+    .music-btn{
+      pointer-events:auto;
+      border:none;
+      cursor:pointer;
+      padding:12px 16px;
+      border-radius:999px;
+      background: rgba(0,0,0,.42);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+      font-weight:600;
+      box-shadow: 0 10px 24px rgba(0,0,0,.24);
+    }
+    .topnote{
+      font-size:.92rem;
+      color: rgba(255,255,255,.84);
+      text-shadow:0 4px 12px rgba(0,0,0,.3);
+      text-align:right;
+    }
+
+    .collage{
+      position:absolute;
+      inset:0;
+      z-index:1;
+      opacity:.92;
+      transform: translate(0,0);
+      transition: transform .2s linear;
+    }
+    .photo{
+      position:absolute;
+      overflow:hidden;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 14px 38px rgba(0,0,0,.38);
+      background: rgba(255,255,255,.06);
+      transition: transform .45s ease;
+    }
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.05) brightness(.9) contrast(1.05);
+      transition: transform .45s ease;
+    }
+    .photo:hover{transform: scale(1.02)}
+    .photo:hover img{transform: scale(1.08)}
+
+    .p1{left:1.5%; top:3%; width:33%; height:15%}
+    .p2{left:14%; top:15%; width:44%; height:17%}
+    .p3{left:0%; top:32%; width:38%; height:19%}
+    .p4{left:7%; top:49%; width:42%; height:18%}
+    .p5{left:0%; top:69%; width:35%; height:16%}
+    .p6{right:1.5%; top:3%; width:33%; height:15%}
+    .p7{right:12%; top:15%; width:43%; height:17%}
+    .p8{right:0%; top:32%; width:38%; height:19%}
+    .p9{right:7%; top:49%; width:42%; height:18%}
+    .p10{right:0%; top:69%; width:35%; height:16%}
+
+    .center{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      width:min(42%, 470px);
+      height:min(88%, 800px);
+      background: rgba(24,6,10,.52);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 20px 55px rgba(0,0,0,.38);
+      backdrop-filter: blur(12px);
+      border-radius:30px;
+      z-index:3;
+      padding:16px 18px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      text-align:center;
+      overflow-y:auto;
+      overflow-x:hidden;
+      scrollbar-width:none;
+    }
+    .center::-webkit-scrollbar{width:0;height:0}
+    .content{
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      width:100%;
+      padding:4px 2px 18px;
+    }
+    .title{
+      margin:4px 0 0;
+      font-size: clamp(1rem, 2.4vw, 1.7rem);
+      line-height:1.1;
+      color:#fff;
+      text-shadow: 0 8px 20px rgba(0,0,0,.4);
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .badge{
+      padding:8px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--soft);
+      font-size:.88rem;
+      letter-spacing:.3px;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(1.6rem, 3.6vw, 2.9rem);
+      line-height:1.02;
+      text-shadow: 0 10px 26px rgba(0,0,0,.45);
+    }
+    .name{color: var(--gold)}
+    .type{
+      font-size: clamp(.92rem, 1.2vw, 1.02rem);
+      line-height:1.8;
+      color: rgba(255,255,255,.95);
+      max-width:39ch;
+      min-height:88px;
+    }
+    .cursor{
+      display:inline-block;
+      width:10px;
+      height:1.05em;
+      background: var(--gold);
+      vertical-align:middle;
+      animation: blink .8s infinite;
+      margin-left:2px;
+    }
+    @keyframes blink{
+      0%,100%{opacity:0}
+      50%{opacity:1}
+    }
+    .shayari,.promise{
+      max-width:44ch;
+      font-size:.96rem;
+      line-height:1.85;
+      color: rgba(255,235,240,.98);
+      padding:12px 14px;
+      border-radius:18px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .shayari{font-style:italic}
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:8px;
+    }
+    .chip{
+      padding:8px 11px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      color:#fff;
+      font-size:.86rem;
+      white-space:nowrap;
+    }
+    .bottom{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:10px;
+      text-align:center;
+      font-size:.88rem;
+      color: rgba(255,255,255,.82);
+      z-index:4;
+      text-shadow:0 4px 14px rgba(0,0,0,.3);
+      padding:0 16px;
+    }
+
+    @media (max-width:900px){
+      .card{
+        width:100%;
+        height:94vh;
+        border-radius:28px;
+      }
+      .center{
+        width:min(90%, 440px);
+        height:min(90%, 820px);
+        padding:14px;
+      }
+      .p1{left:3%; top:2%; width:44%; height:11%}
+      .p2{left:12%; top:12%; width:56%; height:14%}
+      .p3{left:0%; top:28%; width:48%; height:16%}
+      .p4{left:6%; top:42%; width:50%; height:14%}
+      .p5{left:0%; top:58%; width:42%; height:12%}
+      .p6{right:2%; top:2%; width:44%; height:11%}
+      .p7{right:8%; top:13%; width:56%; height:14%}
+      .p8{right:0%; top:29%; width:48%; height:16%}
+      .p9{right:6%; top:44%; width:50%; height:14%}
+      .p10{right:0%; top:60%; width:42%; height:12%}
+      .topbar{flex-direction:column; align-items:flex-start}
+      .topnote{text-align:left}
+      .title{font-size: clamp(.95rem, 3.2vw, 1.3rem)}
+      h1{font-size: clamp(1.5rem, 6vw, 2.4rem)}
+      .type,.shayari,.promise{font-size:.92rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <audio id="bgm" loop>
+    <source src="1.mp3" type="audio/mpeg">
+  </audio>
+
+  <section class="hero">
+    <div class="card">
+      <div class="topbar">
+        <button class="music-btn" id="musicBtn">▶ Play Music</button>
+        <div class="topnote">Tap once to begin the love story ✨</div>
+      </div>
+
+      <div class="collage" id="collage">
+        <div class="photo p1"><img src="1.jpeg" alt="photo 1"></div>
+        <div class="photo p2"><img src="2.jpeg" alt="photo 2"></div>
+        <div class="photo p3"><img src="3.jpeg" alt="photo 3"></div>
+        <div class="photo p4"><img src="4.jpeg" alt="photo 4"></div>
+        <div class="photo p5"><img src="5.jpeg" alt="photo 5"></div>
+        <div class="photo p6"><img src="6.jpeg" alt="photo 6"></div>
+        <div class="photo p7"><img src="7.jpeg" alt="photo 7"></div>
+        <div class="photo p8"><img src="8.jpeg" alt="photo 8"></div>
+        <div class="photo p9"><img src="9.jpeg" alt="photo 9"></div>
+        <div class="photo p10"><img src="10.jpeg" alt="photo 10"></div>
+      </div>
+
+      <div class="center">
+        <div class="content">
+          <div class="title">Happy Birthday</div>
+          <div class="badge">Happy Birthday Nidhi uff Penguuuu 🐧</div>
+          <h1><span class="name">Nidhi</span></h1>
+
+          <div class="type" id="typeText"></div>
+
+          <div class="shayari">
+            तुम हँसो तो दिल मेरा भी मुस्कुरा उठता है,<br>
+            तुम पास हो तो हर दर्द भी धुंधला सा लगता है।<br><br>
+            मेरी दुनिया की सबसे प्यारी रौशनी तुम ही हो,<br>
+            मेरे दिल की सबसे सच्ची कहानी तुम ही हो।
+          </div>
+
+          <div class="promise">
+            <h2 style="margin:0 0 8px; font-size:1.05rem; color:#ffe1e8;">A little promise</h2>
+            <p style="margin:0;">
+              I hope your birthday feels warm like chai, bright like sunflower, soft like rasmalai,
+              sweet like chocolate, and magical like the sky full of hot air balloons in Cappadocia.
+              One day we will surely go together — me in a red tuxedo and you in a red gown.
+              Happy Birthday Nidhi — you are loved more than words can hold.
+            </p>
+          </div>
+
+          <div class="chips">
+            <div class="chip">Chai</div>
+            <div class="chip">Sunflower</div>
+            <div class="chip">Sun</div>
+            <div class="chip">Chocolate</div>
+            <div class="chip">Choki Choki</div>
+            <div class="chip">Bubble Silk</div>
+            <div class="chip">Brownie</div>
+            <div class="chip">Pizza</div>
+            <div class="chip">Besan Laddu</div>
+            <div class="chip">Rasmalai</div>
+            <div class="chip">Penguin</div>
+            <div class="chip">Earrings</div>
+            <div class="chip">Neckchains</div>
+            <div class="chip">Swimming</div>
+            <div class="chip">Chess</div>
+            <div class="chip">Badminton</div>
+            <div class="chip">Lata Mangeshkar</div>
+            <div class="chip">Hot Air Balloon</div>
+            <div class="chip">Cappadocia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        “You are not just my favorite person — you are my peace.”
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const hearts = document.getElementById('hearts');
+    const collage = document.getElementById('collage');
+    const bgm = document.getElementById('bgm');
+    const musicBtn = document.getElementById('musicBtn');
+    const typeText = document.getElementById('typeText');
+
+    const lines = [
+      "Arre Nidhi uff Penguu... इतना भी special होने की क्या ज़रूरत थी? 😌",
+      "Samosa, Sorajmukhi... and yes, sorry again for being too dramatic.",
+      "But you really are my Heart-Healer, my Problem Solver, my personal Doctor.",
+      "Tum meri chai ho, meri sunflower ho, aur meri sabse pyaari saans ho.",
+      "Aaj tumhara din hai — and my heart is only here to love you more."
+    ];
+
+    let lineIndex = 0, charIndex = 0, deleting = false;
+
+    function typeLoop(){
+      const current = lines[lineIndex];
+      if(!deleting){
+        charIndex++;
+        typeText.innerHTML = current.slice(0, charIndex) + '<span class="cursor"></span>';
+        if(charIndex === current.length){
+          deleting = true;
+          setTimeout(typeLoop, 2200);
+          return;
+        }
+      } else {
+        charIndex--;
+        typeText.innerHTML = current.slice(0, charIndex) + '<span class="cursor"></span>';
+        if(charIndex === 0){
+          deleting = false;
+          lineIndex = (lineIndex + 1) % lines.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 40 : 70);
+    }
+    typeLoop();
+
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = Math.random() > 0.5 ? '♡' : '♥';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (14 + Math.random() * 26) + 'px';
+      h.style.animationDuration = (6 + Math.random() * 7) + 's';
+      hearts.appendChild(h);
+      setTimeout(() => h.remove(), 13000);
+    }
+    setInterval(spawnHeart, 240);
+
+    let playing = false;
+    musicBtn.addEventListener('click', async () => {
+      try{
+        if(!playing){
+          await bgm.play();
+          musicBtn.textContent = '❚❚ Pause Music';
+          playing = true;
+        } else {
+          bgm.pause();
+          musicBtn.textContent = '▶ Play Music';
+          playing = false;
+        }
+      }catch(e){
+        musicBtn.textContent = '▶ Tap Again';
+      }
+    });
+
+    document.body.addEventListener('pointermove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 10;
+      const y = (e.clientY / window.innerHeight - 0.5) * 10;
+      collage.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    document.body.addEventListener('click', () => {
+      if(!playing) musicBtn.click();
+    }, { once:true });
+  </script>
+</body>
+</html>
